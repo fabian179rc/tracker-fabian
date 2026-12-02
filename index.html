@@ -532,7 +532,7 @@ function phAdvance(d,n){const h=d.ph;if(!h||h.cur==='end')return false;const now
 function sessStart(){upd(d=>{const n=Date.now();d.sess=null;d.ph={cur:'w',a:{w:0,t:0,x:0},since:n,pa:null};d.last=n;d.lastEx=null;phAdvance(d,exDay)})}
 function sessPause(){upd(d=>{const h=d.ph,n=Date.now();if(!h||!PH.includes(h.cur))return;
  if(h.pa){const g=n-h.pa;if(d.last)d.last+=g;h.since=n;h.pa=null}else{h.a[h.cur]=(h.a[h.cur]||0)+(n-h.since);h.since=null;h.pa=n}})}
-function sessEnd(){upd(d=>{const h=d.ph;if(!h)return;phSet(d,'end',Date.now())});toast('Entreno terminado ✓')}
+function sessEnd(){upd(d=>{const h=d.ph;if(!h)return;phSet(d,'end',Date.now());d.train='train';d.lastEx=null});celebrate()}
 function sessResume(){upd(d=>{const h=d.ph,n=Date.now();if(!h)return;phSet(d,PH.find(p=>!phDone(d,exDay,p))||'x',n);d.last=n})}
 function timerCard(d){const live=cur===todayKey(),h=d.ph,st=!h?0:h.cur==='end'?3:h.pa?2:1;
  const cell=p=>`<div class="tc${h&&h.cur===p?' cur':''}${h&&h.cur===p&&st===1?' run':''}${h&&phDone(d,exDay,p)?' fin':''}"><small>${PHN[p]}</small><b id="ph_${p}">${fmt(phMs(d,p,cur))}</b></div>`;
