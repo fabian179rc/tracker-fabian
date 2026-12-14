@@ -562,8 +562,9 @@ setInterval(tick,1000);document.addEventListener('visibilitychange',tick);
 /* ---------- qué día toca ---------- */
 function dayDone(d,n){return WORKOUTS[n].ex.every((e,i)=>timesDone(d,'d'+n,i)>0||setsDone({wk:d.wk||{}},'d'+n,i,e)>0)}
 function dayTouched(d,n){const g='d'+n;return Object.keys(d.done||{}).some(k=>k.startsWith(g+':'))||Object.values((d.wk||{})[g]||{}).some(Boolean)}
+function dayFin(d,n){return dayDone(d,n)||(d.train==='train'&&dayTouched(d,n))}
 function cycleState(){const t=todayKey();let marks=new Set(),prev=-1,before=-1;
- Object.keys(db).sort().forEach(k=>{[0,1,2].forEach(n=>{if(!dayDone(db[k],n))return;
+ Object.keys(db).sort().forEach(k=>{[0,1,2].forEach(n=>{if(!dayFin(db[k],n))return;
   if(n===0&&prev===2&&k<t)marks=new Set();marks.add(n);prev=n;if(k<t)before=n})});
  return{marks,before}}
 function suggestDay(){const d=db[todayKey()];if(d)for(let n=0;n<3;n++)if(dayTouched(d,n))return n;return (cycleState().before+1)%3}

@@ -1,4 +1,4 @@
-const C='tracker-v3';
+const C='tracker-v4';
 self.addEventListener('install',e=>self.skipWaiting());
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const u=e.request.url;if(e.request.method!=='GET'||u.includes('supabase.co')||u.endsWith('.mp3')||e.request.headers.has('range'))return;
